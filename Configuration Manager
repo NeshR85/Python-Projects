@@ -1,0 +1,44 @@
+test_settings = {"volume" : "high",
+                 "theme": "dark",
+                 "notifications" : "enabled"
+}
+
+
+
+def add_setting(settings, pair):
+    key, value = pair 
+    low_key = key.lower()
+    low_value = value.lower()
+    
+    if low_key in settings:
+       return f"Setting '{low_key}' already exists! Cannot add a new setting with this name."
+        
+    settings[low_key] = low_value
+    return f"Setting '{low_key}' added with value '{low_value}' successfully!"
+
+def update_setting(settings,pair):
+    key,value = pair
+    low_key = key.lower()
+    low_value = value.lower()
+    if low_key in settings:
+        settings[low_key] = low_value
+        return (f"Setting '{low_key}' updated to '{low_value}' successfully!")
+    else:
+        return (f"Setting '{low_key}' does not exist! Cannot update a non-existing setting.")
+    
+def delete_setting(settings, key):
+    low_key = key.lower()
+    
+    if low_key in settings:
+        del settings[low_key]
+        return f"Setting '{low_key}' deleted successfully!"
+    
+    return "Setting not found!"
+
+def view_settings (view):
+    if not view:
+        return "No settings available."
+    output = "Current User Settings:\n"
+    for key, value in view.items(): 
+        output += f"{str(key).capitalize()}: {value}\n"
+    return output
